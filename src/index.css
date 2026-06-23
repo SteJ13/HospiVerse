@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #07111f;
+  --bg-secondary: #0f172a;
+  --card-bg: rgba(15, 23, 42, 0.75);
+  --border: rgba(34, 211, 238, 0.15);
+  --cyan: #22d3ee;
+  --emerald: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg,
+      #07111f 0%,
+      #0b1220 50%,
+      #07111f 100%);
+  color: white;
+  font-family: Inter, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
