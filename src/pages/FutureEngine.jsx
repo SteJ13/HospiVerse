@@ -15,7 +15,7 @@ export default function FutureEngine() {
                 </p>
             </div>
 
-            <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
                 {scenarios.map((scenario) => (
                     <ScenarioCard
                         key={scenario.name}

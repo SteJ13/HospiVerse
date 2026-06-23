@@ -1,4 +1,20 @@
+import { useHospitalData } from "../context/HospitalContext";
+
 export default function AICommandCenter() {
+    const { hospitalData } = useHospitalData();
+    const totalBeds = hospitalData.reduce(
+        (sum, h) => sum + Number(h.beds),
+        0
+    );
+
+    const occupiedBeds = hospitalData.reduce(
+        (sum, h) => sum + Number(h.occupied),
+        0
+    );
+
+    const occupancyRate =
+        ((occupiedBeds / totalBeds) * 100).toFixed(1);
+
     return (
         <div>
             <h1 className="text-5xl font-bold mb-8">
@@ -18,6 +34,20 @@ export default function AICommandCenter() {
 
                     <br />
                     <br />
+
+                    <div className="bg-slate-800 p-5 rounded-xl mb-5">
+                        <h3 className="font-bold text-cyan-300 mb-3">
+                            Dataset Summary
+                        </h3>
+
+                        <p>Total Hospitals: {hospitalData.length}</p>
+
+                        <p>Total Beds: {totalBeds}</p>
+
+                        <p>Occupied Beds: {occupiedBeds}</p>
+
+                        <p>Occupancy Rate: {occupancyRate}%</p>
+                    </div>
 
                     Recommended Actions:
 

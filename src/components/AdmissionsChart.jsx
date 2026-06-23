@@ -14,7 +14,7 @@ export default function AdmissionsChart({ data }) {
                 Admissions Trend
             </h2>
 
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={250}>
                 <AreaChart data={data}>
                     <CartesianGrid stroke="#1e293b" />
                     <XAxis dataKey="day" />

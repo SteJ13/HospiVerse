@@ -4,6 +4,7 @@ import {
     BedDouble,
     BrainCircuit,
     Activity,
+    X,
 } from "lucide-react";
 
 const menu = [
@@ -30,14 +31,47 @@ const menu = [
     {
         name: "AI Command Center",
         icon: BrainCircuit,
-        path: "/ai-command"
-    }
+        path: "/ai-command",
+    },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({
+    mobile = false,
+    onClose,
+}) {
     return (
-        <aside className="w-72 border-r border-cyan-900/40 bg-slate-900">
-            <div className="p-6">
+        <aside
+            className={`
+        ${mobile
+                    ? "block w-full"
+                    : "hidden md:block w-72"
+                }
+        border-r
+        border-cyan-900/40
+        bg-slate-900
+        h-screen
+      `}
+        >
+            {/* Mobile Close Button */}
+            {mobile && (
+                <div className="flex justify-end p-4">
+                    <button
+                        onClick={onClose}
+                        className="
+              p-2
+              rounded-lg
+              bg-slate-800
+              hover:bg-slate-700
+              transition
+            "
+                    >
+                        <X size={20} />
+                    </button>
+                </div>
+            )}
+
+            {/* Logo */}
+            <div className="px-6 pb-6">
                 <h1 className="text-2xl font-bold text-cyan-400">
                     HospiVerse
                 </h1>
@@ -47,6 +81,7 @@ export default function Sidebar() {
                 </p>
             </div>
 
+            {/* Navigation */}
             <nav className="px-4">
                 {menu.map((item) => {
                     const Icon = item.icon;
@@ -55,6 +90,11 @@ export default function Sidebar() {
                         <NavLink
                             key={item.name}
                             to={item.path}
+                            onClick={() => {
+                                if (mobile && onClose) {
+                                    onClose();
+                                }
+                            }}
                             className={({ isActive }) =>
                                 `flex items-center gap-3 mb-3 p-3 rounded-xl transition ${isActive
                                     ? "bg-cyan-500/20 text-cyan-300"
@@ -63,7 +103,7 @@ export default function Sidebar() {
                             }
                         >
                             <Icon size={20} />
-                            {item.name}
+                            <span>{item.name}</span>
                         </NavLink>
                     );
                 })}
